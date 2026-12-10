@@ -28,6 +28,7 @@ import os
 import re
 
 from ament_index_python.packages import get_package_share_directory
+from hand_eye_calibration import robot_mounts
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
@@ -57,14 +58,9 @@ _CRX_CAMERA_MOUNTS = {"femto_bolt": "femto_bolt_handeye", "realsense_d435": "rea
 
 
 def _crx_calibration_file(model, mount, default_name):
-    """Active calibration of this CRX for a mount, else the crx_description default."""
-    store = os.path.join(
-        os.path.expanduser(os.environ.get("ARMS_CALIBRATION_DIR", "~/.ros/calibration")),
-        model, mount, "current.yaml")
-    if os.path.exists(store):
-        return store
-    return os.path.join(get_package_share_directory("crx_description"),
-                        "config", "calibration", default_name)
+    """Active calibration of this CRX for a mount, else the crx_description default
+    (hand_eye_calibration/robot_mounts.py, as fanuc_control robot_bringup.launch.py)."""
+    return robot_mounts.calibration_file("crx_description", model, mount, default_name)
 
 
 def _configure(context):
