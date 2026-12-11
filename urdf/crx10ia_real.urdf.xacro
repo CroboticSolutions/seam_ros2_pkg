@@ -61,6 +61,12 @@
   </xacro:unless>
 
   <xacro:crx_welding_torch parent="end_effector" prefix=""/>
+  <!-- Welding frame contract (weld_frames): weld_flange on flange (J6 tool axis +X), weld_tcp on
+       the nominal Torch.stl welding_tcp, wire = ROBO WH-PP W500 nominal (no TCP calibration
+       YAML on this stack). -->
+  <xacro:include filename="$(find weld_frames)/urdf/weld_frames.xacro"/>
+  <xacro:weld_frames flange="$(arg prefix)flange" base="$(arg prefix)base_link" flange_rpy="${pi/2} 0 ${pi/2}"
+                     tcp="welding_tcp" wire_axis="0.918 -0.397 0.0"/>
 
   <xacro:if value="${camera_model_selected == 'realsense_d435'}">
     <xacro:fanuc_mount_realsense_d435_handeye parent_link="J6_link" use_mesh="true"/>

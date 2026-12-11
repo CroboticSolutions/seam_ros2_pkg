@@ -10,6 +10,7 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
   <!-- urdf/wrist_camera.xacro and robot_mounts.py (camera mounts, calibration store) -->
   <exec_depend>hand_eye_calibration</exec_depend>
+  <exec_depend>weld_frames</exec_depend>
 
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>depthai_descriptions_v3</exec_depend>

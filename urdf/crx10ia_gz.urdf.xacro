@@ -69,6 +69,12 @@
 
   <xacro:crx_welding_torch parent="end_effector" prefix=""
                            tcp_parent="flange" tcp_xyz="${tcp_sim_origin['xyz']}" tcp_rpy="${tcp_sim_origin['rpy']}"/>
+  <!-- Welding frame contract (weld_frames): weld_flange on flange (J6 tool axis +X), weld_tcp on
+       welding_tcp with +Z along the wire of the same TCP YAML `sim` entry (wire_axis_tcp,
+       nominal: ROBO WH-PP W500). -->
+  <xacro:include filename="$(find weld_frames)/urdf/weld_frames.xacro"/>
+  <xacro:weld_frames flange="flange" flange_rpy="${pi/2} 0 ${pi/2}" tcp="welding_tcp"
+                     wire_axis="${tcp_sim_origin.get('wire_axis_tcp', [0.918, -0.397, 0.0])}"/>
 
   <xacro:if value="${wrist_camera_selected == 'gazebo_oak'}">
     <xacro:fanuc_mount_oak_d_pro_w parent_link="J6_link" simulation="true" oak_gazebo_rgbd_sensor="true"/>
